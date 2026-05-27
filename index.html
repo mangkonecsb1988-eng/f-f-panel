@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Panel Mockup</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        
+        /* พื้นหลังแนว แดง-ฟ้า */
+        body {
+            background: linear-gradient(135deg, #ff0044, #00d9ff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* กล่องพาเนลอยู่ตรงกลาง */
+        .panel-container {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff0044;
+            border-radius: 10px;
+            padding: 25px;
+            width: 360px;
+            color: white;
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.6);
+            text-align: center;
+        }
+
+        h2 { margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; color: #ff0044; text-shadow: 0 0 10px rgba(255, 0, 68, 0.5); }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-size: 12px; color: #aaa; }
+        
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 12px; background: #111; border: 1px solid #444;
+            color: white; border-radius: 5px; outline: none; transition: 0.3s;
+        }
+
+        input:focus { border-color: #00d9ff; box-shadow: 0 0 10px rgba(0, 217, 255, 0.5); }
+        
+        button {
+            width: 100%; padding: 12px; background: #ff0044; border: none;
+            color: white; font-weight: bold; border-radius: 5px; cursor: pointer;
+            margin-top: 10px; transition: 0.2s; text-transform: uppercase;
+        }
+        button:hover { background: #00d9ff; color: black; box-shadow: 0 0 15px #00d9ff; }
+
+        /* เมนูเปิด-ปิด */
+        .menu-list { display: none; margin-top: 20px; text-align: left; max-height: 400px; overflow-y: auto; padding-right: 5px; }
+        .menu-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid #222;
+        }
+
+        /* สวิตช์ เปิด-ปิด */
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333; transition: .3s; border-radius: 34px; border: 1px solid #555;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+            background-color: white; transition: .3s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #ff0044; border-color: #ff0044; }
+        input:checked + .slider:before { transform: translateX(20px); }
+        
+        .error { color: #ff0044; font-size: 14px; margin-top: 10px; display: none; font-weight: bold; }
+        
+        /* สไตล์ Scrollbar สำหรับเมนู */
+        .menu-list::-webkit-scrollbar { width: 4px; }
+        .menu-list::-webkit-scrollbar-thumb { background: #ff0044; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="panel-container">
+    <h2>FF MENU PREMIUM</h2>
+    
+    <div id="login-form">
+        <div class="input-group">
+            <label>USER</label>
+            <input type="text" id="username" placeholder="ใส่ชื่อผู้ใช้">
+        </div>
+        <div class="input-group">
+            <label>PASSWORD</label>
+            <input type="password" id="password" placeholder="ใส่รหัสผ่าน">
+        </div>
+        <button onclick="checkLogin()">LOGIN</button>
+        <p class="error" id="err-msg">❌ ไอดีหรือรหัสผ่านไม่ถูกต้อง!</p>
+    </div>
+
+    <div class="menu-list" id="main-menu">
+        <div class="menu-item"><span>🎯 ล็อคหัว 100%</span> <label class="switch"><input type="checkbox" onchange="toggleHack('ล็อคหัว', this.checked)"><span class="slider"></span></label></div>
+        <div class="menu-item"><span>⚡ วิ่งเร็ว</span> <label class="switch"><input type="checkbox" onchange="toggleHack('วิ่งเร็ว', this.checked)"><span class="slider"></span></label></div>
+        <div class="menu-item"><span>🚀 บิน</span> <label class="switch"><input type="checkbox" onchange="toggleHack('บิน', this.checked)"><span class="slider"></span></label></div>
+        <div class="menu-item"><span>🔄 หมุนจอไว</span> <label class="switch"><input type="checkbox" onchange="toggleHack('หมุนจอไว', this.checked)"><span class="slider"></span></label></div>
+        <div class="menu-item"><span>👁️ มองเห็นคนทุกตำแหน่ง</span> <label class="switch"><input type="checkbox" onchange="toggleHack('มองทะลุ', this.checked)"><span class="slider"></span></label></div>
+        <div class="menu-item"><span>🏃 วิ่งทะลุทุกสิ่ง</span> <label class="switch"><input type="checkbox" onchange="toggleHack('วิ่งทะลุ', this.checked)"><span class="slider"></span></label></div>
+        <div class="menu-item"><span>🛡️ กันดำ</span> <label class="switch"><input type="checkbox" onchange="toggleHack('กันดำ', this.checked)"><span class="slider"></span></label></div>
+        <div class="menu-item"><span>🔒 กันแบน</span> <label class="switch"><input type="checkbox" onchange="toggleHack('กันแบน', this.checked)"><span class="slider"></span></label></div>
+        
+        <button onclick="logout()" style="background: #222; color: #aaa; margin-top: 20px; border: 1px solid #444;">LOGOUT</button>
+    </div>
+</div>
+
+<script>
+    // ไอดี: King | รหัส: GAMME123
+    function checkLogin() {
+        const u = document.getElementById('username').value;
+        const p = document.getElementById('password').value;
+        
+        if(u === "King" && p === "GAMME123") {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('main-menu').style.display = 'block';
+            document.getElementById('err-msg').style.display = 'none';
+            console.log("Login สำเร็จ! ยินดีต้อนรับ " + u);
+        } else {
+            document.getElementById('err-msg').style.display = 'block';
+        }
+    }
+
+    // ฟังก์ชันทำงานเวลาเปิด-ปิดสวิตช์ (เอาไปเชื่อม API หรือ Console ได้)
+    function toggleHack(name, isTrue) {
+        if(isTrue) {
+            console.log(`[ON] เปิดใช้งาน: ${name}`);
+        } else {
+            console.log(`[OFF] ปิดใช้งาน: ${name}`);
+        }
+    }
+
+    function logout() {
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('main-menu').style.display = 'none';
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+        console.log("Logout เรียบร้อย");
+    }
+</script>
+
+</body>
+  </html>
+  
